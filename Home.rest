@@ -1,0 +1,77 @@
+============================================
+Pothos Communications Toolkit
+============================================
+
+The Pothos communications toolkit is a component of the `Pothos data-flow framework`_.
+The toolkit contains radio communications and digital signal processing blocks.
+
+* Browse the code: https://github.com/pothosware/pothos-comms
+* Open issues: https://github.com/pothosware/pothos-comms/issues
+
+.. _`Pothos data-flow framework`: https://github.com/pothosware/pothos/wiki
+
+.. contents:: Comms table of contents
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Math
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+General purpose basic arithmetic block with support for addition, subtraction, multiplication, and division.
+This block also demonstrates the features of 1) feedback loops and 2) inline buffer substitution.
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Filter
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Blocks that implement configurable signal filters such as FIR and IIR.
+
+* FIR Taps designer - emit taps signal when parameters changed.
+* FIR Filter - interpolating and decimating/fixed and floating point
+* Envelope detector - single pole filter with attack/release/lookahead
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Utility
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Misc utility blocks that operate on signal streams.
+
+* Signal probe - emit mean, RMS, or last seen element when triggered.
+* Threshold - labels a stream when de/activation threshold is crossed
+* Wave trigger - sample input stream based on configurable trigger events
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+MAC
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The MAC blocks are used for implementing higher layer control.
+
+* Simple MAC - addressable media access control layer layer
+* Simple LLC - logic link control for local ports and retransmission
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Digital
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The digital blocks operate on bits, bytes, symbols, and burst framing.
+
+* Scrambler and descrambler block
+* Symbol to constellation mapper
+* Bit stream to symbol stream
+* Byte stream to symbol stream
+* Symbol stream to bit stream
+* Symbol stream to byte stream
+* Preamble correlator block
+* Preamble framer block
+* Differential encoder block
+* Differential decoder block
+* Frame inserter block
+* Frame synchronizer block
+
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Waveform
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Waveform generator blocks generate well-known periodic and random waveforms.
+
+* Waveform source - generate basic waveforms (sine, square...) with a lookup table implementation.
+* Noise source - generate basic noise patterns (gaussian, uniform...) with a lookup table implementation.
