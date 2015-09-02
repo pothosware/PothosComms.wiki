@@ -28,6 +28,7 @@ Blocks that implement configurable signal filters such as FIR and IIR.
 * FIR Taps designer - emit taps signal when parameters changed.
 * FIR Filter - interpolating and decimating/fixed and floating point
 * Envelope detector - single pole filter with attack/release/lookahead
+* DC removal - subtract DC level from input stream using moving average
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Utility
