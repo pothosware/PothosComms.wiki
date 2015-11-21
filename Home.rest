@@ -72,6 +72,8 @@ The digital blocks operate on bits, bytes, symbols, and burst framing.
 * Frame inserter block
 * Frame synchronizer block
 
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/frame_sync.png
+
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Waveform
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -80,3 +82,5 @@ Waveform generator blocks generate well-known periodic and random waveforms.
 
 * Waveform source - generate basic waveforms (sine, square...) with a lookup table implementation.
 * Noise source - generate basic noise patterns (gaussian, uniform...) with a lookup table implementation.
+
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/wave_source.png
