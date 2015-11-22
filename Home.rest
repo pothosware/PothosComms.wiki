@@ -109,18 +109,14 @@ https://en.wikipedia.org/wiki/Elliptic_filter
 Elliptic filters has equiripple frequency responses in both the passband and the stopband. Due to this ability, the elliptic filter can have sharper roll-off between the passband and stopband than either Butterworth or Chebyshev filters. Also one can specify a uniform stopband attenuation that is met across the whole stopband rather than having a monotonically decreasing frequency response. This is useful when one wants to specify a particular stopband attenuation that must be met at a particular frequency (and above). For a given order there is a trade-off between the amount of passband ripple and stopband attenuation that one can perform.
 One particular difference between Elliptic filters and Chebyshev or Butterworth filters is that the numerator has none simple coefficients requiring real multiplies. This is less of a concern in software than it is for hardware IIR filters where real multipliers are required.
 
-**Bessel (not currently in spuce)**
+**Bessel (not currently in Pothos)**
 https://en.wikipedia.org/wiki/Bessel_filter
 
 The Bessel filter has maximally flat group/phase delay rather than frequency magnitude response. The impulse response has less overshoot compared to other IIR filters
 
-To Compare IIR filter directly please build and run *iir_plot*
-You can use the mouse to create desired frequency responses and compare directly the different IIR filters.
-
-
 **High-pass/Band-pass/Band-stop IIR filters**
 
-To design these types of filters, a prototype Low pass filter is first designed and then transformed. Again we will skip theory here, but note that for a prototype low pass filter of order-N, a band-pass or band-stop transformation will double the filter order. Transformations can be done in the s-plane domain or in the z-domain. In Spuce all transformations from s-plane to z-domain are done with the bilinear transformation. High pass filters are designed in the S-plane, while transformations to band-pass or band-stop are done after the bilinear transform in the z-domain.
+To design these types of filters, a prototype Low pass filter is first designed and then transformed. Again we will skip theory here, but note that for a prototype low pass filter of order-N, a band-pass or band-stop transformation will double the filter order. Transformations can be done in the s-plane domain or in the z-domain. In Pothos all transformations from s-plane to z-domain are done with the bilinear transformation. High pass filters are designed in the S-plane, while transformations to band-pass or band-stop are done after the bilinear transform in the z-domain.
 For IIR filters, the band-pass and band-stop filters still have real coefficients and are symmetric in the frequency domain.
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -135,7 +131,7 @@ The most common types of FIR filters are
 * Root Raised Cosine FIR
 * Box-Car/Sinc (or sin(x)/x) FIR
 
-in addition in Spuce is a
+in addition in Pothos is a
 
 * Maximally flat FIR
 
