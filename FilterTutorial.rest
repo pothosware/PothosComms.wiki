@@ -1,5 +1,5 @@
 ============================================
-A Quick Guide to Digital Filters in Pothos
+Using Digital Filters in Pothos
 ============================================
 
 The intention of this section is to help coders in a practical way on how use effectively design and use digital filters.
