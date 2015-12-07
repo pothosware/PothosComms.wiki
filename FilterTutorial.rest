@@ -27,6 +27,7 @@ So, when would use decide to use each? And why IIR vs FIR?
 To answer the latter first, IIR filters are often more computationally efficient compared to their FIR counterparts. That is to meet a particular frequency specification it is often more efficient to use an IIR. This is even more true in hardware where one is implementing the filter in an ASIC or FPGA and with fixed-point data types. We'll skip the specifics of why for now.
 
 However, there are some drawbacks to IIRs too.
+
 * They are usually not linear phase (i.e. you have group delay distortion).
 * Impulses responses are not constrained in time as they are in FIR filters
 
