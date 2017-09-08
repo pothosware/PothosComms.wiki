@@ -6,9 +6,9 @@ The Pothos communications toolkit is a component of the `Pothos data-flow framew
 The toolkit contains radio communications and digital signal processing blocks.
 
 * Browse the code: https://github.com/pothosware/pothos-comms
-* Open issues: https://github.com/pothosware/pothos-comms/issues
+* Open issues: https://github.com/pothosware/PothosComms/issues
 
-.. _`Pothos data-flow framework`: https://github.com/pothosware/pothos/wiki
+.. _`Pothos data-flow framework`: https://github.com/pothosware/PothosCore/wiki
 
 .. contents:: Comms table of contents
 
@@ -26,7 +26,7 @@ Filter
 Blocks that implement configurable signal filters such as FIR and IIR.
 Checkout the `Filter Tutorial`_ to learn more about using digital filters in Pothos.
 
-.. _`Filter Tutorial`: https://github.com/pothosware/pothos-comms/wiki/FilterTutorial
+.. _`Filter Tutorial`: https://github.com/pothosware/PothosComms/wiki/FilterTutorial
 
 * FIR Taps designer - emit taps signal when parameters changed.
 * FIR Filter - interpolating and decimating/fixed and floating point
@@ -35,7 +35,7 @@ Checkout the `Filter Tutorial`_ to learn more about using digital filters in Pot
 * Envelope detector - single pole filter with attack/release/lookahead
 * DC removal - subtract DC level from input stream using moving average
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/fir_designer.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/fir_designer.png
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Utility
@@ -75,7 +75,7 @@ The digital blocks operate on bits, bytes, symbols, and burst framing.
 * Frame inserter block
 * Frame synchronizer block
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/frame_sync.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/frame_sync.png
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Waveform
@@ -86,4 +86,4 @@ Waveform generator blocks generate well-known periodic and random waveforms.
 * Waveform source - generate basic waveforms (sine, square...) with a lookup table implementation.
 * Noise source - generate basic noise patterns (gaussian, uniform...) with a lookup table implementation.
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/wave_source.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/wave_source.png

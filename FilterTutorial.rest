@@ -35,7 +35,7 @@ Given that, let's go over the different IIR variants mentioned above
 
 Firstly the diagram below shows the frequency responses for 4 types of 5th order IIR filters to give a quick overview of their differences
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/IIRS.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/IIRS.png
 
 
 Below discussion will refer to generic low-pass filters. High-pass, band-pass and band-stop filters will be dealt with afterwards.
@@ -43,7 +43,7 @@ Below discussion will refer to generic low-pass filters. High-pass, band-pass an
 **Butterworth**
 https://en.wikipedia.org/wiki/Butterworth_filter
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/Butterworth.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/Butterworth.png
 
 Butterworth IIRs have a very flat frequency response in the passband and then roll-off in the stopband. They are often referred to as maximally flat magnitude filters. These filters are useful when you don't want to cause much passband distortion and you don't need very sharp cut-off. In addition butterworth filters have monotonically decreasing magnitude with frequency. Due to it's flatness in the passband and gradual roll-off, butterworth IIRs tend to have phase responses in the passband that are closer to linear phase than Chebyshev and Elliptic filters.
 
@@ -54,21 +54,21 @@ A 1st order Butterwoth rolls off at -6dB per octave. The general rule is -6dB pe
 **Chebyshev**
 https://en.wikipedia.org/wiki/Chebyshev_filter
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/Chebyshev.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/Chebyshev.png
 
 Chebyshev filters have steeper roll-off than Butterworth filters but also more passband ripple. So in cases where one can tolerate a little more passband distortion at the expense of sharper cut-off they are often preferrable to Butterworth filters. In addition to larger passband amplitude distortion, Chebyshev filters also have larger group delay distortion than Butterworth filters. Like Butterworth filters, Chebyshev filters have monotonically decreasing magnitude with frequency.
 
 **Inverse Chebyshev**
 https://en.wikipedia.org/wiki/Chebyshev_filter
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/Chebyshev2.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/Chebyshev2.png
 
 Inverse Chebyshev filters are also known as Chebyshev Type II filters and basically have monotonically decreasing amplitude in the passband region and equiripple stopband attenuation. So you'll typically get better stopband performance as a butterworth IIR while maintaining flat passband response. In addition there is no ripple in the group delay response in the passband. 
 
 **Elliptic**
 https://en.wikipedia.org/wiki/Elliptic_filter
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/Elliptic.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/Elliptic.png
 
 Elliptic filters has equiripple frequency responses in both the passband and the stopband. Due to this ability, the elliptic filter can have sharper roll-off between the passband and stopband than either Butterworth or Chebyshev filters. Also one can specify a uniform stopband attenuation that is met across the whole stopband rather than having a monotonically decreasing frequency response. This is useful when one wants to specify a particular stopband attenuation that must be met at a particular frequency (and above). For a given order there is a trade-off between the amount of passband ripple and stopband attenuation that one can perform.
 One particular difference between Elliptic filters and Chebyshev or Butterworth filters is that the numerator has none simple coefficients requiring real multiplies. This is less of a concern in software than it is for hardware IIR filters where real multipliers are required.
@@ -102,7 +102,7 @@ in addition in Pothos is a
 **Box-Car/Sinc FIR**
 https://en.wikipedia.org/wiki/Sinc_filter
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/Sinc.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/Sinc.png
 
 
 This perhaps the easiest FIR to use in design of defining the tap values. This filter that has an ideal frequency response of a rectangular function that removes all frequency components above a given cutoff frequency. The impulse response is a sinc (sin(x)/x) function. However, this ideal response can never be accomplished since the Fourier series of this brick-wall response is not realizable, being a non-causual infinite response.
@@ -111,7 +111,7 @@ So the Sinc FIR is a truncated version of the Sinc function in the time domain. 
 **Gaussian FIR**
 https://en.wikipedia.org/wiki/Gaussian_filter
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/Gaussian.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/Gaussian.png
 
 The gaussian filter is unique in that it's frequency domain response and time domain response both have the same shape. i.e a Gaussian function.
 These filters have no overshoot to a step function and also minimize the rise and fall time. There are similar to Bessel filters in that they have the minimum possible group delay. The gaussian function itself is infinite so the FIR is a truncated version of the function. Gaussian filters are probably most often used in GFSK and GMSK modems.
@@ -119,21 +119,21 @@ These filters have no overshoot to a step function and also minimize the rise an
 **Raised Cosine**
 https://en.wikipedia.org/wiki/Raised-cosine_filter
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/RaisedCosine.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/RaisedCosine.png
 
 This filter has frequently been used in digital communications due to the fact that it limits the spectrum effectively while at the same time ideally giving no intersymbol interference between data symbols. The frequency response consists of a flat passband portion, a `cosine` portion and a stopband portion. It actually describes a family of FIR filters in that the amount of excess bandwidth (over an ideal response) can be controlled by an excess bandwidth factor which can vary from 0 to 1. A factor of 1 means that the frequency response has a pure cosine shape and 100% excess bandwidth, while 0 is essentially a brick-wall filter. This is often used outside of digital communication because it is also relatively easy to calculate the impulse response as there are closed form function equations available for the range of excess bandwidth factors (but again for practical purposes we truncate the infinite impulse responses).
 
 **Root Raised Cosine**
 https://en.wikipedia.org/wiki/Root-raised-cosine_filter
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/RootRaisedCosine.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/RootRaisedCosine.png
 
 This filter is also used in digital communications and comes from the fact that if the overall channel filter response of raised-cosine filtering is desired, the ideal matched filters would be a square-root raised cosine since it's desired to have the same filtering for both transmit and receive chains. So the overall filtering would be raised-cosine and individually you'd have the square root of the frequency response for individual reponses of transmit and receive. There is also closed from equations for an ideal impulse response that is typically truncated to the desired length.
 
 **Remez**
 https://en.wikipedia.org/wiki/Parks%E2%80%93McClellan_filter_design_algorithm
 
-.. image:: https://raw.githubusercontent.com/wiki/pothosware/pothos-comms/images/Remez.png
+.. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/Remez.png
 
 Although commonly called Remez filters, these filters are typically designed by the Parks-McCellan algorithm. Unlike other FIRs already mentioned these filters are not truncated versions of an ideal response but are computationally designed for a particular length. This algorithm minimizes the error to an ideal frequency response by utilizing a variation of the Remez exchange algorithm. For a given brick-wall filter desired frequency response, the Remez filter often does the best job in approximating the ideal response.
 
