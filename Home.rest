@@ -46,6 +46,8 @@ Misc utility blocks that operate on signal streams.
 * Signal probe - emit mean, RMS, or last seen element when triggered.
 * Threshold - labels a stream when de/activation threshold is crossed
 * Wave trigger - sample input stream based on configurable trigger events
+* Combine complex - combine two input streams (real, imaginary) into a single complex stream
+* Split complex - spearate a single complex string into real and imaginary streams
 
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 MAC
@@ -74,6 +76,7 @@ The digital blocks operate on bits, bytes, symbols, and burst framing.
 * Differential decoder block
 * Frame inserter block
 * Frame synchronizer block
+* Byte ordering block
 
 .. image:: https://raw.githubusercontent.com/wiki/pothosware/PothosComms/images/frame_sync.png
 
